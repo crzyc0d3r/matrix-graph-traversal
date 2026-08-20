@@ -1,0 +1,16 @@
+# Optional FalkorDB server for examples/falkor_demo.py.
+# Start with:  docker compose up -d
+# Stop with:   docker compose down
+services:
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: matrix-graph-falkordb
+    ports:
+      - "6379:6379"   # Redis / FalkorDB protocol port
+      - "3000:3000"   # FalkorDB Browser UI (http://localhost:3000)
+    # FalkorDB is an in-memory graph database (a Redis module). To persist data
+    # across restarts, mount a volume and enable Redis persistence, e.g.:
+    # volumes:
+    #   - falkordb-data:/data
+# volumes:
+#   falkordb-data:

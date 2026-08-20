@@ -1,0 +1,22 @@
+{
+  "description": "A tiny directed social graph with two edge types (relations): 'follows' and 'likes'. Row = source node, column = destination node in the adjacency matrices built from these edges.",
+  "nodes": ["Mary", "Bob", "Alice", "Carol", "Dave", "Erin", "Frank"],
+  "relations": {
+    "follows": [
+      ["Mary", "Bob"],
+      ["Mary", "Alice"],
+      ["Bob", "Carol"],
+      ["Alice", "Carol"],
+      ["Alice", "Dave"],
+      ["Carol", "Erin"],
+      ["Dave", "Erin"],
+      ["Erin", "Frank"]
+    ],
+    "likes": [
+      ["Bob", "Frank"],
+      ["Alice", "Erin"],
+      ["Carol", "Frank"],
+      ["Dave", "Frank"]
+    ]
+  }
+}

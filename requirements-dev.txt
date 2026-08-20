@@ -1,0 +1,2 @@
+# Test dependencies (offline; no server required).
+pytest>=7.0

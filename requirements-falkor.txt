@@ -1,0 +1,3 @@
+# Optional: compare against a live FalkorDB server (see docker-compose.yml).
+# Enables src/matrix_graph/falkor.py and examples/falkor_demo.py.
+falkordb>=1.0

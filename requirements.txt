@@ -1,0 +1,3 @@
+# Core dependencies for the matrix-based traversal engine.
+numpy>=1.23
+scipy>=1.9
