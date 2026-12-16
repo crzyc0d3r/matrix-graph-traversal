@@ -1,4 +1,4 @@
-# matrix-graph-traversal
+# Graph traversal with matrices
 
 **Graph traversal expressed as matrix multiplication** — a small, runnable
 project that shows how a graph can be stored as an adjacency matrix and how
@@ -7,6 +7,8 @@ matrix-native graph databases such as
 [FalkorDB](https://github.com/FalkorDB/FalkorDB), which store edges as sparse
 matrices and compile Cypher queries into matrix algebra using the
 [GraphBLAS](https://graphblas.org) standard.
+
+[Run the project](#setup) · [Code map](#code-map)
 
 ## Why this exists
 
@@ -100,36 +102,12 @@ matrix-graph-traversal/
 | `cypher.py` | Builds the equivalent Cypher (`k_hop_cypher`, `pattern_cypher`). Pure strings, so it is unit-tested with no server. |
 | `graphblas_backend.py` | Optional. `GraphBLASQuery` runs the same traversal on real SuiteSparse:GraphBLAS via `python-graphblas`, using the boolean `any_pair` semiring — the same engine class FalkorDB is built on. |
 | `falkor.py` | Optional. Loads the graph into a live FalkorDB instance and runs the generated Cypher, so you can confirm results against a production matrix-native engine. |
-| `examples/demo.py` | The offline story: print `F` and `F²`, answer three questions three ways (matrix / BFS / Cypher), confirm they agree, and benchmark dense vs sparse. |
-| `examples/falkor_demo.py` | The online story: same questions, matrix engine vs live FalkorDB. |
+| [`examples/demo.py`](examples/demo.py) | The offline story: print `F` and `F²`, answer three questions three ways (matrix / BFS / Cypher), confirm they agree, and benchmark dense vs sparse. |
+| [`examples/falkor_demo.py`](examples/falkor_demo.py) | The online story: same questions, matrix engine vs live FalkorDB. |
 
 ### How the pieces fit
 
-```mermaid
-flowchart TD
-    JSON["data/sample_social_graph.json<br/>nodes + relations"] --> G["graph.py<br/>Graph"]
-    G -->|dense_matrix / sparse_matrix| M["adjacency matrices<br/>(NumPy / SciPy)"]
-    G -->|edge_indices| REF["pointer-chasing<br/>reference (BFS)"]
-
-    M --> T["traversal.py<br/>matrix_power · compose"]
-    REF --> T
-
-    T --> Q["queries.py<br/>GraphQuery (by name)"]
-    Q --> DEMO["examples/demo.py<br/>+ dense-vs-sparse benchmark"]
-
-    Q -. verified equal .-> REF
-
-    subgraph optional [Optional backends]
-        GB["graphblas_backend.py<br/>SuiteSparse:GraphBLAS"]
-        CY["cypher.py<br/>Cypher builder"] --> FK["falkor.py<br/>live FalkorDB"]
-    end
-
-    G --> GB
-    G --> CY
-    Q -. cross-checked .-> GB
-    Q -. cross-checked .-> FK
-    FK --> FDEMO["examples/falkor_demo.py"]
-```
+![Graph traversal with matrices · Architecture and data flow](docs/architecture.svg)
 
 The invariant that ties everything together: **the matrix path and the
 pointer-chasing path always return the same set of nodes.** The test-suite
