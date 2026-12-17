@@ -20,16 +20,16 @@ grows, deep multi-hop traversals get slow.
 There is another way to ask the same question. Represent the graph as a matrix:
 
 - Rows are source nodes, columns are destination nodes.
-- `F[i, j] = 1` means *i follows j*. Your whole graph is now a matrix of 0s and 1s.
+- $`F_{ij}=1`$ means that $`i`$ follows $`j`$. Your whole graph is now a matrix of 0s and 1s.
 
 Then:
 
 | Graph question | Linear algebra |
 | --- | --- |
-| Who does node *i* follow? (1 hop) | row *i* of `F` |
-| Who do *i*'s followees follow? (2 hops) | row *i* of `F @ F` (i.e. `F²`) |
-| *k* hops away | row *i* of `F ** k` |
-| "*i* follows *b*, *b* likes *c*" | row *i* of `F @ L` (Follows × Likes) |
+| Who does node *i* follow? (1 hop) | row $`i`$ of $`F`$ |
+| Who do *i*'s followees follow? (2 hops) | row $`i`$ of $`F^2`$ (`F @ F`) |
+| *k* hops away | row $`i`$ of the matrix power $`F^k`$ |
+| "*i* follows *b*, *b* likes *c*" | row $`i`$ of $`FL`$ (`F @ L`, follows then likes) |
 
 One matrix product replaces an entire level of hop-by-hop walking. Matrix
 multiplication has been optimized for decades, runs in parallel on CPUs/GPUs,
